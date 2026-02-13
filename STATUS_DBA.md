@@ -45,19 +45,28 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 - [ ] SQL Tuning Advisor e SQL Access Advisor
 
 ### 6. Monitoramento & Observabilidade (Grafana)
-- [x] Configuração de Datasource Oracle no Grafana
-- [x] Implementação de Tabela de Métricas para Performance
-- [x] Automação de Coleta via Oracle Job
-- [x] Criação de Dashboards (Sessões, CPU, Tablespaces)
+- [ ] Configuração de Datasource Oracle no Grafana
+- [ ] Implementação de Tabela de Métricas para Performance
+- [ ] Automação de Coleta via Oracle Job
+- [ ] Criação de Dashboards (Sessões, CPU, Tablespaces)
+
+### 7. Labs Avançados & Automação (SRE/Senior)
+- [ ] Agilidade com Docker (Subir banco em segundos)
+- [] Kaggle-Chaos: Ingestão de Grandes Volumes
+- [] Kaggle-Chaos: Simulador de Falhas e Recuperação
+
 
 
 ---
 
 ## 🚀 Próximos Desafios
 1. **Script de Monitoramento:** [check_storage.sql](file:///c:/Git/database/oracle-dba/scripts/monitoring/check_storage.sql) - Concluído.
-2. **Setup Grafana:** Implementado modelo Senior com coleta assíncrona.
-3. **Laboratório de Falhas:** Simular corrupção de bloco e recuperar usando RMAN.
-4. **Segurança:** Implementar Data Masking básico em um esquema de teste.
+2. **Setup Grafana:** [grafana-monitoring](file:///c:/Git/database/oracle-dba/labs/grafana-monitoring/README.md) - Implementado modelo Senior.
+3. **Docker Lab:** [docker-oracle](file:///c:/Git/database/oracle-dba/labs/docker-oracle/README.md) - Concluído.
+4. **Kaggle-Chaos:** Evoluir simulações de destruição de Datafiles.
+5. **Laboratório de Falhas:** Simular corrupção de bloco e recuperar usando RMAN.
+6. **Segurança:** Implementar Data Masking básico em um esquema de teste.
+
 
 
 ---

@@ -15,30 +15,32 @@ Contém a base teórica e prática organizada por jornada de conhecimento:
 
 ### 🧪 Labs/
 Espaço para laboratórios práticos e simulações de cenários reais:
-- `failures/`: Simulação de falhas críticas.
-- `recovery/`: Exercícios de restauração e recuperação.
-- `performance/`: Testes de stress e otimização.
-- `security/`: Testes de invasão e endurecimento (hardening).
+- `kaggle-chaos/`: Onde a mágica acontece. Inserção de grandes volumes de dados (Kaggle) seguida de simulações de "caos" e destruição para treinar recuperação.
+- `docker-oracle/`: Agilidade extrema usando containers para subir ambientes de teste em segundos.
+- `grafana-monitoring/`: Implementação de dashboards profissionais com métricas de performance (estilo Senior).
+- `failures/`: Simulação de falhas críticas de hardware e software.
+- `recovery/`: Exercícios avançados de restauração e Point-in-Time Recovery.
+
+### 📊 Monitoramento & Observabilidade
+Integração de ferramentas modernas para visão em tempo real do banco:
+- **Grafana + Oracle Plugin**: Dashboards com Top SQL, Sessões Ativas e CPU.
+- **Async Collection**: Coleta de métricas via JOB para impacto zero na performance.
 
 ### 📜 Scripts/
 Automações essenciais para o dia a dia do DBA:
-- `monitoring/`: Verificação de saúde e alertas.
+- `monitoring/`: Verificação de saúde, alertas e o novo `check_storage.sql`.
+- `grafana/`: Scripts de DDL e Jobs para alimentação do dashboard.
 - `maintenance/`: Purges, rebuilds e tarefas de rotina.
 - `backup/`: Estratégias automáticas de RMAN e exportação.
-- `performance/`: Coleta de métricas e diagnósticos rápidos.
-
-### 📚 Docs/
-Documentação de apoio e referências rápidas:
-- `architecture/`: Diagramas e fluxos.
-- `notes/`: Anotações de estudo e troubleshooting.
-- `cheat_sheets/`: Comandos rápidos para o terminal.
 
 ## 🗺️ Roadmap de Evolução
 
-- [ ] Implementar scripts básicos de monitoramento de Tablespace.
+- [ ] Implementar scripts avançados de monitoramento de armazenamento.
+- [ ] Criar estrutura de monitoramento com Grafana.
+- [ ] Implementar lab de Docker para agilidade em testes.
+- [ ] Expandir o `kaggle-chaos` com novas simulações de destruição.
 - [ ] Criar lab de simulação de perda de `system.dbf`.
 - [ ] Documentar arquitetura PDB/CDB detalhadamente.
-- [ ] Adicionar Cheat Sheets de RMAN e SQL*Plus.
 
 ---
 **Status de Progresso:** Veja o arquivo [STATUS_DBA.md](file:///c:/Git/database/oracle-dba/STATUS_DBA.md) para acompanhar a evolução das habilidades.
