@@ -5,3 +5,12 @@ Dia 11/02/2026:
 - Desativação do Windows Defender Firewall
 - Ativação de pasta compartilhada entre PC x Windows Server
 - Anotação do IP
+
+Dia 12/02/2026:
+
+- Trocar IP:
+    Para trcar IP, vá em Ethernet:
+    
+    ![alt text](alteracao_ip.png)
+
+    
