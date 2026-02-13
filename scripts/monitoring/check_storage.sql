@@ -5,9 +5,11 @@ SET LINESIZE 200
 SET PAGESIZE 100
 COLUMN tablespace_name FORMAT A30
 COLUMN tamanho_gb FORMAT 999,999.99
-COLUMN total_mb FORMAT 999,999.99
-COLUMN usado_mb FORMAT 999,999.99
-COLUMN livre_mb FORMAT 999,999.99
+COLUMN total_gb FORMAT 999,999.99
+COLUMN usado_gb FORMAT 999,999.99
+COLUMN livre_gb FORMAT 999,999.99
+COLUMN pct_usado FORMAT 999.99
+COLUMN pct_livre FORMAT 999.99
 COLUMN name FORMAT A60
 
 PROMPT =========================================================
@@ -34,32 +36,31 @@ ORDER BY tamanho_gb DESC;
 
 
 PROMPT =========================================================
-PROMPT 3) TOTAL vs USADO vs LIVRE POR TABLESPACE
-PROMPT TOTAL_MB -> espaço alocado
-PROMPT USADO_MB -> estimativa de uso
-PROMPT LIVRE_MB -> espaço livre interno
+PROMPT 3) USO DETALHADO DE TABLESPACE
+PROMPT TOTAL_GB -> alocado | LIVRE_GB -> disponível
+PROMPT USADO_GB -> utilização | % USADO / % LIVRE
 PROMPT =========================================================
 
 SELECT
     df.tablespace_name,
-    ROUND(df.total_mb) AS total_mb,
-    ROUND(df.total_mb - fs.free_mb) AS usado_mb,
-    ROUND(fs.free_mb) AS livre_mb
+    ROUND(df.total_bytes / 1024 / 1024 / 1024, 2) AS total_gb,
+    ROUND((df.total_bytes - fs.free_bytes) / 1024 / 1024 / 1024, 2) AS usado_gb,
+    ROUND(fs.free_bytes / 1024 / 1024 / 1024, 2) AS livre_gb,
+    ROUND(((df.total_bytes - fs.free_bytes) / df.total_bytes) * 100, 2) AS pct_usado,
+    ROUND((fs.free_bytes / df.total_bytes) * 100, 2) AS pct_livre
 FROM
     (SELECT
          tablespace_name,
-         SUM(bytes)/1024/1024 total_mb
+         SUM(bytes) AS total_bytes
      FROM dba_data_files
      GROUP BY tablespace_name) df,
-
     (SELECT
          tablespace_name,
-         SUM(bytes)/1024/1024 free_mb
+         SUM(bytes) AS free_bytes
      FROM dba_free_space
      GROUP BY tablespace_name) fs
-
 WHERE df.tablespace_name = fs.tablespace_name
-ORDER BY fs.free_mb DESC;
+ORDER BY pct_usado DESC;
 
 
 PROMPT =========================================================
