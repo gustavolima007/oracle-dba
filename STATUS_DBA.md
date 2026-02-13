@@ -44,12 +44,21 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 - [ ] Diagnóstico de Eventos de Espera (Wait Events)
 - [ ] SQL Tuning Advisor e SQL Access Advisor
 
+### 6. Monitoramento & Observabilidade (Grafana)
+- [x] Configuração de Datasource Oracle no Grafana
+- [x] Implementação de Tabela de Métricas para Performance
+- [x] Automação de Coleta via Oracle Job
+- [x] Criação de Dashboards (Sessões, CPU, Tablespaces)
+
+
 ---
 
 ## 🚀 Próximos Desafios
-1. **Script de Monitoramento:** Criar `check_tablespace_usage.sql`.
-2. **Laboratório de Falhas:** Simular corrupção de bloco e recuperar usando RMAN.
-3. **Segurança:** Implementar Data Masking básico em um esquema de teste.
+1. **Script de Monitoramento:** [check_storage.sql](file:///c:/Git/database/oracle-dba/scripts/monitoring/check_storage.sql) - Concluído.
+2. **Setup Grafana:** Implementado modelo Senior com coleta assíncrona.
+3. **Laboratório de Falhas:** Simular corrupção de bloco e recuperar usando RMAN.
+4. **Segurança:** Implementar Data Masking básico em um esquema de teste.
+
 
 ---
-*Última atualização: 2026-02-10*
+*Última atualização: 2026-02-13*
