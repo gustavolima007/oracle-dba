@@ -44,23 +44,49 @@ Feito instalação do Oracle no Windows Server 2022.
 
 Após finalizar, foi verificado o Listener: 
 
-```lsnrctl status```
+``` sqlplus
+lsnrctl status
+```
 
 
 - Conexão local: 
 
-```sqlplus / as sysdba```
+``` sqlplus
+sqlplus / as sysdba
+```
 
 
 - Mostra as PDBs:
 
-```show pdbs;```
+```sqlplus
+show pdbs;
+```
 
 - Verificar se o banco esta aberto:
 
-```select status from v$instance;```
+```sqlplus
+select status from v$instance;
+```
 
+Desligar o banco e Oracle
 
 - Para desligar o banco, antes de desligar a VM:
 
-```shutdown immediate;```
+``` sqlplus
+shutdown immediate;
+```
+🔬 Validação nível DBA ap´so liigar servidor
+
+
+```sqlplus
+select startup_time from v$instance;
+```
+
+Você vai ver o horário exato em que o banco subiu após o boot do Windows.
+Isso confirma que não foi você quem iniciou manualmente.
+
+Depois:
+
+```sqlplus
+show pdbs;
+```

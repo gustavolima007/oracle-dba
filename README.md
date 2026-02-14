@@ -42,6 +42,11 @@ Automações essenciais para o dia a dia do DBA:
 - [ ] Criar lab de simulação de perda de `system.dbf`.
 - [ ] Documentar arquitetura PDB/CDB detalhadamente.
 
+## 🔗 Links Úteis
+
+- [🚀 Guia de Startup e Shutdown](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_startup_shutdown.md): O que fazer antes e depois de ligar o servidor.
+- [🔎 Guia de Identificação de Locks](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_locks.md): Como detectar e resolver travamentos.
+
 ---
 **Status de Progresso:** Veja o arquivo [STATUS_DBA.md](file:///c:/Git/database/oracle-dba/STATUS_DBA.md) para acompanhar a evolução das habilidades.
 
