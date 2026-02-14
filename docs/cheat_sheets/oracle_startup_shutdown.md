@@ -22,9 +22,32 @@ shutdown immediate;
 
 ---
 
-## 🚀 Ligando e Validando o Banco
+## ⚡ Subindo o Banco Manualmente
 
-Após iniciar o servidor/VM, o serviço do Oracle no Windows deve subir o banco automaticamente. Use os passos abaixo para validar.
+Se você desligou o banco e quer subir ele sem reiniciar o servidor Windows.
+
+### 1. Conectar via SQL*Plus como SYSDBA
+```sql
+sqlplus / as sysdba
+```
+
+### 2. Comando de Startup
+Isso vai subir a instância e abrir o CDB (Container Database).
+
+```sql
+startup;
+```
+
+### 3. Abrir os PDBs (Importante!)
+O comando `startup` costuma abrir apenas o CDB$ROOT. Para subir seus PDBs:
+
+```sql
+alter pluggable database all open;
+```
+
+---
+
+## 🚀 Validando o Banco
 
 ### 1. Verificar tempo de atividade (Startup Time)
 🔬 **Validação nível DBA:** Verifique se o banco subiu automaticamente com o boot do Windows.

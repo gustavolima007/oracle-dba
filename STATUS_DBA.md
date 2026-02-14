@@ -20,10 +20,10 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 - [ ] Configuração de HugePages
 
 #### Windows Server
-- [ ] Instalação e Configuração do Windows Server
-- [ ] Configuração de Rede, Hostname e Firewall
-- [ ] Instalação do Oracle Database 19c no Windows
-- [ ] Gerenciamento de Serviços Oracle (Services.msc)
+- [x] Instalação e Configuração do Windows Server
+- [x] Configuração de Rede, Hostname e Firewall
+- [x] Instalação do Oracle Database 21c no Windows
+- [x] Gerenciamento de Serviços Oracle (Services.msc)
 
 ### 2. Arquitetura e Fundamentos
 - [ ] Arquitetura Multitenant (CDB/PDB)
@@ -59,8 +59,8 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 
 ### 7. Labs Avançados & Automação (SRE/Senior)
 - [ ] Agilidade com Docker (Subir banco em segundos)
-- [] Kaggle-Chaos: Ingestão de Grandes Volumes
-- [] Kaggle-Chaos: Simulador de Falhas e Recuperação
+- [ ] Kaggle-Chaos: Ingestão de Grandes Volumes
+- [ ] Kaggle-Chaos: Simulador de Falhas e Recuperação
 
 
 
