@@ -36,5 +36,31 @@ para instalar o Oracle dentro da VM, como administrador.
 ![alt text](extração_oracle.png)
 
 
+Dia 14/02/2026:
+
 - Iniciando a instação:
 
+Feito instalação do Oracle no Windows Server 2022. 
+
+Após finalizar, foi verificado o Listener: 
+
+```lsnrctl status```
+
+
+- Conexão local: 
+
+```sqlplus / as sysdba```
+
+
+- Mostra as PDBs:
+
+```show pdbs;```
+
+- Verificar se o banco esta aberto:
+
+```select status from v$instance;```
+
+
+- Para desligar o banco, antes de desligar a VM:
+
+```shutdown immediate;```

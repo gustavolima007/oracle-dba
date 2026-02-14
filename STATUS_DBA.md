@@ -3,8 +3,8 @@
 Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle.
 
 ## 💻 Ambiente de Estudo
-- **SO:** Oracle Linux 8.x
-- **DB:** Oracle Database 19c (RU atualizada)
+- **SO:** Oracle Linux 8.x / Windows Server 2022
+- **DB:** Oracle Database 21c
 - **Virtualização:** Oracle VM VirtualBox
 
 ---
@@ -12,11 +12,18 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 ## 🛠️ Habilidades Técnicas
 
 ### 1. Instalação e Infraestrutura
+#### Oracle Linux
 - [ ] Instalação e Configuração do Oracle Linux
 - [ ] Configuração de Rede e Hostname
 - [ ] Execução do `oracle-database-preinstall-19c`
 - [ ] Instalação do Oracle Database Software e Criação de Instância
 - [ ] Configuração de HugePages
+
+#### Windows Server
+- [ ] Instalação e Configuração do Windows Server
+- [ ] Configuração de Rede, Hostname e Firewall
+- [ ] Instalação do Oracle Database 19c no Windows
+- [ ] Gerenciamento de Serviços Oracle (Services.msc)
 
 ### 2. Arquitetura e Fundamentos
 - [ ] Arquitetura Multitenant (CDB/PDB)
