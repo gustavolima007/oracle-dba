@@ -46,7 +46,8 @@ Automações essenciais para o dia a dia do DBA:
 
 - [🚀 Guia de Startup e Shutdown](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_startup_shutdown.md): O que fazer antes e depois de ligar o servidor.
 - [🔎 Guia de Identificação de Locks](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_locks.md): Como detectar e resolver travamentos.
-- [🏛️ Arquitetura Multitenant](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_multitenant.md): CDB, PDB e gestão de usuários.
+- [🏛️ Arquitetura Multitenant](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_multitenant.md): CDB, PDB e estrutura do prédio.
+- [👥 Gestão de Usuários](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_user_management.md): Criação de usuários (Common/Local) e Schemas.
 - [📊 Guia de Monitoramento](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_monitoring.md): Raio-X da instância e containers.
 - [🔐 Roles e Privilégios](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_privileges.md): Gestão de acesso e segurança.
 

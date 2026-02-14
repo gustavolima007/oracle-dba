@@ -49,28 +49,40 @@ alter pluggable database all open;
 
 ## 🚀 Validando o Banco
 
-### 1. Verificar tempo de atividade (Startup Time)
-🔬 **Validação nível DBA:** Verifique se o banco subiu automaticamente com o boot do Windows.
+Após subir o banco (automática ou manualmente), use estes comandos para confirmar se tudo está 100% operacional.
+
+### 1. Status da Instância e CDB
+🔬 **Validação nível DBA:** Verifique se a instância está aberta e o modo de operação do CDB.
 
 ```sql
-select instance_name, startup_time from v$instance;
+-- Verifica se o banco está aberto para leitura e escrita
+SELECT instance_name, status, startup_time FROM v$instance;
+SELECT name, open_mode FROM v$database;
 ```
-> [!NOTE]
-> Se o `startup_time` for exatamente o horário do boot do Windows, o banco subiu via serviço. Caso contrário, ele pode ter sido iniciado manualmente.
+- **STATUS:** Deve ser `OPEN`.
+- **OPEN_MODE:** Deve ser `READ WRITE`.
 
-### 2. Verificar Pluggable Databases (PDBs)
-Em ambientes Multitenant (CDB), os PDBs precisam estar abertos.
+### 2. Status Detalhado dos PDBs
+Confirme se todos os seus "apartamentos" (PDBs) subiram no modo correto.
 
 ```sql
-show pdbs;
+-- Lista todos os PDBs e seu modo de abertura
+SELECT name, open_mode FROM v$pdbs;
 ```
+> [!IMPORTANT]
+> Se um PDB estiver em `MOUNTED`, as aplicações não conseguirão conectar. Use:
+> `ALTER PLUGGABLE DATABASE ALL OPEN;`
 
-> [!TIP]
-> Se os PDBs estiverem em estado `MOUNTED`, você pode abri-los com:
-> `alter pluggable database all open;`
+### 3. Verificação do Listener (OS)
+Saia do SQL*Plus (`exit`) e verifique se o Listener está aceitando conexões.
+
+```bash
+lsnrctl status
+```
+Verifique se os serviços dos seus PDBs aparecem com o status `READY`.
 
 ---
 
 ## 📌 Dicas Úteis
-- **Windows Services:** Verifique o serviço `OracleService[SID]` no `services.msc`.
-- **Alert Log:** Em caso de erros, consulte o alert log para diagnósticos detalhados.
+- **Startup Time:** O `startup_time` em `v$instance` ajuda a confirmar se o banco reiniciou sozinho com o Windows ou se alguém executou o comando manualmente.
+- **Windows Services:** Em caso de falha total ao iniciar, verifique o serviço `OracleService[SID]` no `services.msc`.

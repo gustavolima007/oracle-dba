@@ -19,36 +19,7 @@ A arquitetura Multitenant do Oracle permite consolidar vários bancos de dados e
 
 ---
 
-## 👥 Usuários e Acessos: Quem manda onde?
-
-No Oracle Multitenant, existem dois tipos de "cidadãos":
-
-### 🌍 COMMON Users (C##)
-- Criados no `CDB$ROOT`.
-- O nome obrigatoriamente começa com `C##` (ex: `C##ADMIN_CORP`).
-- Podem logar em qualquer PDB se tiverem permissão. Ideal para monitoramento e DBAs globais.
-
-### 📍 LOCAL Users
-- Criados dentro de um PDB específico.
-- Só existem e só "enxergam" o que está naquele PDB (ex: usuário `APP_USER` no `PDB_PROD`).
-
----
-
-## 📂 User vs. Schema: A Diferença
-
-Diferente do SQL Server ou MySQL, no Oracle:
-- **User:** É o ID de login (quem acessa). 🔑
-- **Schema:** É a coleção de objetos (tabelas, views) daquele usuário. 📦
-
-> [!IMPORTANT]
-> **Regra de Ouro:** Ao criar um usuário (`CREATE USER FINANCE...`), o Oracle cria automaticamente um Schema com o mesmo nome.
-
-> [!TIP]
-> **Dica de Especialista:** Para aplicações, use nomes genéricos (ex: `APP_PRODUCAO`) em vez de nomes de pessoas, para que o schema sobreviva à rotatividade da equipe.
-
----
-
-## � Gestão Física: Onde os Dados "Moram"
+## 📂 Gestão Física: Onde os Dados "Moram"
 
 No Oracle, você define onde os arquivos físicos serão criados no disco:
 
@@ -94,7 +65,7 @@ DROP PLUGGABLE DATABASE NOME_PDB INCLUDING DATAFILES;
 
 ---
 
-## �🛠️ Comandos de Sobrevivência (Cheat Sheet)
+## 🛠️ Comandos de Sobrevivência (Cheat Sheet)
 
 ### Navegação de Containers
 ```sql
@@ -109,11 +80,4 @@ alter session set container=CDB$ROOT;  -- Voltar para o "Prédio" (CDB).
 alter pluggable database NOME_PDB open;              -- Ligar o PDB (iniciam fechados por padrão).
 create pluggable database PDB_DEV from PDB_PROD;     -- Clonagem instantânea para teste!
 drop pluggable database NOME_PDB including datafiles; -- ⚠️ Excluir tudo (remove arquivos do disco).
-```
-
-### Permissões e Segurança
-```sql
-GRANT CONNECT TO usuario;              -- Apenas deixa logar.
-GRANT ALL PRIVILEGES TO usuario;       -- Dá as chaves do castelo (cuidado!).
-REVOKE SELECT ANY TABLE FROM usuario;  -- Retira o "super-olho" de ver tudo.
 ```
