@@ -53,6 +53,8 @@ Automações essenciais para o dia a dia do DBA:
 - [🔐 Roles e Privilégios](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_roles_privileges.md): O que cada usuário pode fazer.
 - [🚫 Guia de Revoke](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_revoke.md): Como retirar permissões e testar.
 - [📊 Guia de Monitoramento](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_monitoring.md): Raio-X da instância e containers.
+- [📝 Views Principais de DBA](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_dba_views.md): Comandos essenciais (`v$instance`, `v$session`, `dba_users`, etc.).
+- [🕵️‍♂️ Análise de Histórico (AWR)](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_awr_history.md): Investigação de performance passada (ASH e Snapshots).
 
 ---
 **Status de Progresso:** Veja o arquivo [STATUS_DBA.md](file:///c:/Git/database/oracle-dba/STATUS_DBA.md) para acompanhar a evolução das habilidades.
