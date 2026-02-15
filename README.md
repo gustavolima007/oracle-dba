@@ -46,10 +46,13 @@ Automações essenciais para o dia a dia do DBA:
 
 - [🚀 Guia de Startup e Shutdown](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_startup_shutdown.md): O que fazer antes e depois de ligar o servidor.
 - [🔎 Guia de Identificação de Locks](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_locks.md): Como detectar e resolver travamentos.
-- [🏛️ Arquitetura Multitenant](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_multitenant.md): CDB, PDB e estrutura do prédio.
-- [👥 Gestão de Usuários](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_user_management.md): Criação de usuários (Common/Local) e Schemas.
+- [🏛️ Arquitetura Multitenant](file:///z:/Github/DBA/oracle-dba/docs/architecture/multitenant/oracle_multitenant.md): CDB, PDB e estrutura do prédio.
+- [🧭 Navegação de Containers](file:///z:/Github/DBA/oracle-dba/docs/architecture/multitenant/oracle_acessos_cdb_pdb.md): Como transitar entre CDB e PDB.
+- [👤 Criação de Usuários](file:///z:/Github/DBA/oracle-dba/docs/architecture/multitenant/oracle_create_user.md): Common vs. Local e conexão.
+- [📏 Gestão de Quotas](file:///z:/Github/DBA/oracle-dba/docs/architecture/multitenant/oracle_quotas.md): Controlando espaço em disco por usuário.
+- [🔐 Roles e Privilégios](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_roles_privileges.md): O que cada usuário pode fazer.
+- [🚫 Guia de Revoke](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_revoke.md): Como retirar permissões e testar.
 - [📊 Guia de Monitoramento](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_monitoring.md): Raio-X da instância e containers.
-- [🔐 Roles e Privilégios](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_privileges.md): Gestão de acesso e segurança.
 
 ---
 **Status de Progresso:** Veja o arquivo [STATUS_DBA.md](file:///c:/Git/database/oracle-dba/STATUS_DBA.md) para acompanhar a evolução das habilidades.
