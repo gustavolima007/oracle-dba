@@ -55,6 +55,7 @@ Automações essenciais para o dia a dia do DBA:
 - [📊 Guia de Monitoramento](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_monitoring.md): Raio-X da instância e containers.
 - [📝 Views Principais de DBA](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_dba_views.md): Comandos essenciais (`v$instance`, `v$session`, `dba_users`, etc.).
 - [🕵️‍♂️ Análise de Histórico (AWR)](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_awr_history.md): Investigação de performance passada (ASH e Snapshots).
+- [📦 Criação e Clonagem de PDB](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_pdb_creation_cloning.md): Comandos para gerenciar Pluggable Databases.
 
 ---
 **Status de Progresso:** Veja o arquivo [STATUS_DBA.md](file:///c:/Git/database/oracle-dba/STATUS_DBA.md) para acompanhar a evolução das habilidades.
