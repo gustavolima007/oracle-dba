@@ -53,6 +53,7 @@ Automações essenciais para o dia a dia do DBA:
 - [🔐 Roles e Privilégios](file:///z:/Github/DBA/oracle-dba/docs/architecture/oracle_roles_privileges.md): O que cada usuário pode fazer.
 - [🚫 Guia de Revoke](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_revoke.md): Como retirar permissões e testar.
 - [📊 Guia de Monitoramento](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_monitoring.md): Raio-X da instância e containers.
+- [🐧 Monitoramento Linux](file:///z:/Github/DBA/oracle-dba/docs/oracle_linux/monitoramento_linux.md): Comandos essenciais de SO para o dia a dia do DBA.
 - [📝 Views Principais de DBA](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_dba_views.md): Comandos essenciais (`v$instance`, `v$session`, `dba_users`, etc.).
 - [🕵️‍♂️ Análise de Histórico (AWR)](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_awr_history.md): Investigação de performance passada (ASH e Snapshots).
 - [📦 Criação e Clonagem de PDB](file:///z:/Github/DBA/oracle-dba/docs/cheat_sheets/oracle_pdb_creation_cloning.md): Comandos para gerenciar Pluggable Databases.
