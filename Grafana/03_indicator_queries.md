@@ -1,5 +1,11 @@
+# 📊 Consultas de Indicadores (Grafana)
+
+Queries para alimentar os paineis do Grafana com indicadores de uso, performance e historico.
+
+## 📌 Script
+```sql
 -- 03_indicator_queries.sql
--- Queries para os painéis do Grafana
+-- Queries para os paineis do Grafana
 
 /* =========================================================
    📦 USO DE TABLESPACE (%)
@@ -8,21 +14,21 @@ SELECT
     tablespace_name,
     ROUND(((total_gb - (total_gb - used_gb)) / total_gb) * 100, 2) as pct_used
 FROM (
-    -- Busca o último snapshot de hoje
+    -- Busca o ultimo snapshot de hoje
     SELECT tablespace_name, used_gb, total_gb 
     FROM DBA_TH_TS_USAGE 
     WHERE collection_date = TRUNC(SYSDATE)
 );
 
 /* =========================================================
-   👥 SESSÕES ATIVAS (Time Series)
+   👥 SESSOES ATIVAS (Time Series)
    ========================================================= */
 SELECT 
     collection_time as time,
     metric_value as active_sessions
 FROM DBA_METRICS_HISTORY
 WHERE metric_name = 'ACTIVE_SESSIONS'
-  AND collection_time > SYSDATE - 1/24 -- Última 1 hora
+  AND collection_time > SYSDATE - 1/24 -- Ultima 1 hora
 ORDER BY collection_time;
 
 /* =========================================================
@@ -39,7 +45,7 @@ SELECT * FROM (
 ) WHERE rownum <= 5;
 
 /* =========================================================
-   💾 CRESCIMENTO DIÁRIO (GB)
+   💾 CRESCIMENTO DIARIO (GB)
    ========================================================= */
 SELECT 
     collection_date,
@@ -58,3 +64,4 @@ FROM DBA_METRICS_HISTORY
 WHERE metric_name = 'CPU_USAGE_PCT'
   AND collection_time > SYSDATE - 1/24
 ORDER BY collection_time;
+```

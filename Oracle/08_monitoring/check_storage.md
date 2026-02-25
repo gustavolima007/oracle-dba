@@ -1,5 +1,14 @@
+# Check Storage - Monitoramento de Espaco e Tablespaces
+
+Este script ajuda a identificar o uso de espaco total, por tablespace e por datafile.
+
+## Como usar
+Execute no SQL*Plus (ou ferramenta compativel) conectando como usuario com acesso as visoes `DBA_` e `V$`.
+
+## Script
+```sql
 -- check_storage.sql
--- Objetivo: Monitoramento de espaço em disco e tablespaces
+-- Objetivo: Monitoramento de espaco em disco e tablespaces
 
 SET LINESIZE 200
 SET PAGESIZE 100
@@ -14,7 +23,7 @@ COLUMN name FORMAT A60
 
 PROMPT =========================================================
 PROMPT 1) TAMANHO TOTAL DO BANCO (DATAFILES)
-PROMPT Mostra espaço TOTAL alocado em disco
+PROMPT Mostra espaco TOTAL alocado em disco
 PROMPT =========================================================
 
 SELECT
@@ -24,7 +33,7 @@ FROM dba_data_files;
 
 PROMPT =========================================================
 PROMPT 2) TAMANHO POR TABLESPACE
-PROMPT Identifica quais tablespaces ocupam mais espaço
+PROMPT Identifica quais tablespaces ocupam mais espaco
 PROMPT =========================================================
 
 SELECT
@@ -37,8 +46,8 @@ ORDER BY tamanho_gb DESC;
 
 PROMPT =========================================================
 PROMPT 3) USO DETALHADO DE TABLESPACE
-PROMPT TOTAL_GB -> alocado | LIVRE_GB -> disponível
-PROMPT USADO_GB -> utilização | % USADO / % LIVRE
+PROMPT TOTAL_GB -> alocado | LIVRE_GB -> disponivel
+PROMPT USADO_GB -> utilizacao | % USADO / % LIVRE
 PROMPT =========================================================
 
 SELECT
@@ -65,7 +74,7 @@ ORDER BY pct_usado DESC;
 
 PROMPT =========================================================
 PROMPT 4) TAMANHO POR DATAFILE
-PROMPT Lista cada arquivo físico do banco
+PROMPT Lista cada arquivo fisico do banco
 PROMPT =========================================================
 
 SELECT
@@ -73,3 +82,4 @@ SELECT
     ROUND(bytes/1024/1024/1024,2) AS tamanho_gb
 FROM v$datafile
 ORDER BY bytes DESC;
+```

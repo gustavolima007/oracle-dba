@@ -1,6 +1,6 @@
-# Oracle Linux - Alteracao de IP (nmcli)
+# 🧭 Oracle Linux - Alteracao de IP (nmcli)
 
-## Comandos para alterar o IP
+## 🔧 Comandos para alterar o IP
 
 ```bash
 nmcli con mod enp0s3 ipv4.method manual
@@ -9,11 +9,11 @@ nmcli connection reload
 nmcli con down enp0s3
 ```
 
-## Observacao (PuTTY)
+## ⚠️ Observacao (PuTTY)
 
 Se estiver conectado via PuTTY, a conexao cai apos derrubar a interface (`nmcli con down enp0s3`).
 
-## Subir a interface pelo terminal da VM
+## 🖥️ Subir a interface pelo terminal da VM
 
 Confira se a interface ficou sem IP:
 
@@ -28,7 +28,7 @@ nmcli con up enp0s3
 ip a
 ```
 
-## Reconectar no PuTTY
+## 🔌 Reconectar no PuTTY
 
 Altere a conexao para o novo IP:
 
@@ -37,7 +37,7 @@ Altere a conexao para o novo IP:
 ```
 
 
-## Validacoes
+## ✅ Validacoes
 
 No Oracle Linux:
 

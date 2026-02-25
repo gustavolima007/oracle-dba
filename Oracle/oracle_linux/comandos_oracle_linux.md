@@ -1,10 +1,10 @@
-# Monitoramento de Sistema (Oracle Linux) - Guia DBA 🐧
+# 🐧 Monitoramento de Sistema (Oracle Linux) - Guia DBA
 
 Este guia contém os comandos essenciais de Linux para um DBA (Oracle, MongoDB, PostgreSQL) monitorar e diagnosticar problemas de performance no servidor.
 
 ---
 
-## 1. Processos e CPU (Nativos)
+## ⚙️ 1. Processos e CPU (Nativos)
 Se o `htop` não está disponível, estes são seus substitutos imediatos:
 
 *   **`top -c`**: Mostra o comando completo. Ajuda a diferenciar qual instância ou processo (oracle, mongod, postgres) está consumindo recurso.
@@ -15,7 +15,7 @@ Se o `htop` não está disponível, estes são seus substitutos imediatos:
 
 ---
 
-## 2. Diagnóstico de Memória e Swap
+## 🧠 2. Diagnóstico de Memória e Swap
 Vital para garantir que a SGA do Oracle ou o cache do MongoDB não estão sendo "empurrados" para o disco.
 
 *   **`free -h`**: Verifique a coluna `available`. Se o Swap estiver sendo usado (`used > 0`), você tem um problema de pressão de memória.
@@ -25,7 +25,7 @@ Vital para garantir que a SGA do Oracle ou o cache do MongoDB não estão sendo 
 
 ---
 
-## 3. Investigação de I/O (Onde o DBA mora)
+## 💾 3. Investigação de I/O (Onde o DBA mora)
 O storage é geralmente o maior gargalo. O pacote `sysstat` deve estar instalado.
 
 *   **`iostat -mxy 1`**:
@@ -36,7 +36,7 @@ O storage é geralmente o maior gargalo. O pacote `sysstat` deve estar instalado
 
 ---
 
-## 4. Rede e Portas (Conectividade)
+## 🌐 4. Rede e Portas (Conectividade)
 Fundamental para Troubleshooting de conexões remotas e Listeners.
 
 *   **`ss -tunlp`**: Substitui o antigo `netstat`. Mostra qual processo está ouvindo em qual porta (Ex: 1521 Oracle, 27017 Mongo, 5432 Postgres).
@@ -45,14 +45,14 @@ Fundamental para Troubleshooting de conexões remotas e Listeners.
 
 ---
 
-## 5. Logs e Auditoria do Sistema
+## 🧾 5. Logs e Auditoria do Sistema
 *   **`dmesg -T | tail -n 50`**: Mensagens do kernel. Procure por "Out of Memory" (OOM Killer), que pode ter matado um processo do banco.
 *   **`journalctl -u oracle-ohasd.service`**: Para ver logs específicos do serviço no systemd (ou substitua pelo nome do seu serviço).
 *   **`tail -f /var/log/messages`**: Log geral do sistema para monitorar erros de hardware ou mount points em tempo real.
 
 ---
 
-## 6. Análise Histórica (DBA Gold)
+## 🏆 6. Análise Histórica (DBA Gold)
 *   **`sar -u -f /var/log/sa/saDD`**: Permite olhar o consumo de CPU de dias anteriores (substitua DD pelo dia do mês).
 *   **`sar -r`**: Histórico de consumo de memória.
 *   **`sar -d`**: Histórico de latência de disco.
