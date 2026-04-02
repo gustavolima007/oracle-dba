@@ -16,11 +16,11 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 
 #### Oracle Linux
 
-- [ ] Instalação e Configuração do Oracle Linux
-- [ ] Configuração de Rede e Hostname
-- [ ] Execução do `oracle-database-preinstall-19c`
-- [ ] Instalação do Oracle Database Software e Criação de Instância
-- [ ] Configuração de HugePages
+- [x] Instalação e Configuração do Oracle Linux
+- [x] Configuração de Rede e Hostname
+- [x] Execução do `oracle-database-preinstall-19c`
+- [x] Instalação do Oracle Database Software e Criação de Instância
+- [] Configuração de HugePages
 
 #### Windows Server
 
@@ -40,7 +40,7 @@ Acompanhe aqui a evolução das competências técnicas em banco de dados Oracle
 ### 3. Administração de Objetos e Espaço
 
 - [X] Gerenciamento de Usuários, Roles e Privilégios
-- [ ] Criação e Gestão de Tablespaces (Permanent, Temporary, Undo)
+- [X] Criação e Gestão de Tablespaces (Permanent, Temporary, Undo)
 - [ ] Profiles de Segurança e Quotas
 - [ ] Implementação de Resource Manager
 
