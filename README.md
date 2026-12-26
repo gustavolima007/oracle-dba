@@ -1,4 +1,4 @@
-SELECT *FROM public."RhDataApiFields" rdad # Oracle DBA Repository 🚀
+# Oracle DBA Repository 🚀
 
 Este repositório é um guia completo e prático para Administradores de Banco de Dados Oracle (DBAs). Ele concentra conhecimentos que vão desde a instalação básica até performance tuning avançado e governança de dados.
 
@@ -9,7 +9,7 @@ Contém a base teórica e prática organizada por jornada de conhecimento:
 - `01 - Oracle Linux`: Fundamentos de Oracle Linux para DBA.
 - `02 - Oracle Windows Server 2022`: Instalação e configuração no Windows Server 2022.
 - `03 - Administration`: Gerenciamento de instâncias, usuários e armazenamento.
-- `04 - SQL Queries`: Consultas SQL essenciais.
+- `04 - PL-SQL`: PL/SQL na prática — procedures, functions, packages e tuning.
 - `05 - Data Modeling`: Modelagem de dados e design de esquemas.
 - `06 - Security`: Privilégios, roles e gestão de usuários.
 - `07 - Monitoring`: Monitoramento e diagnósticos.
@@ -37,6 +37,18 @@ Integração de ferramentas modernas para visão em tempo real do banco:
 - **Grafana + Oracle Plugin**: Dashboards com Top SQL, Sessões Ativas e CPU.
 - **Async Collection**: Coleta de métricas via JOB para impacto zero na performance.
 - Scripts e queries documentados em Markdown.
+
+## ⚡ Diagnóstico rápido (primeiros 5 minutos de um incidente)
+
+Ordem que uso antes de qualquer tuning — primeiro descobrir **onde o tempo está indo**, depois otimizar:
+
+1. **Sessões ativas e espera atual** — quem está rodando e em que evento está esperando (`V$SESSION`, `WAIT_CLASS`, `SECONDS_IN_WAIT`).
+2. **Top SQL por tempo decorrido** — `V$SQL` ordenado por `ELAPSED_TIME / EXECUTIONS`, não só por total: SQL lento uma vez é diferente de SQL mediano um milhão de vezes.
+3. **ASH recente** — `V$ACTIVE_SESSION_HISTORY` dos últimos 15 min mostra se o gargalo é CPU, I/O ou lock, sem precisar de licença de AWR.
+4. **Locks bloqueando** — `V$LOCK` + `V$SESSION.BLOCKING_SESSION`: um blocker antigo derruba a aplicação inteira parecendo "banco lento".
+5. **Tablespaces e espaço** — `DBA_TABLESPACE_USAGE_METRICS` antes que o erro seja `ORA-01653` em produção.
+
+Regra de bolso: **não otimize query sem plano de execução** (`DBMS_XPLAN.DISPLAY_CURSOR` com estatísticas reais) e não crie índice sem medir o custo de escrita que ele adiciona.
 
 ## 🗺️ Roadmap de Evolução
 
