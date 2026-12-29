@@ -1,4 +1,5 @@
-# 10 - High Availability
+# 12 - High Availability
 
-High availability and resilience.
-Data Guard, RAC concepts, failover, switchover, and maintenance strategies.
+Status: ⏳ em estudo. Ainda não fechei este módulo.
+
+Alta disponibilidade e resiliência: Data Guard, conceitos de RAC, failover, switchover e estratégias de manutenção.

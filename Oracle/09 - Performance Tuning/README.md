@@ -1,4 +1,8 @@
-# 03 - Performance Tuning
+# 09 - Performance Tuning
 
-Database and instance performance tuning.
-Focus on waits, latches, CPU, I/O, memory, AWR, ASH, ADDM, and system-level analysis.
+Status: ✅ concluído.
+
+Tuning de banco e instância: DB Time, wait events, memória (SGA/PGA), I/O, locks, AWR/ASH.
+
+- [Meu resumo de performance tuning](estudo-performance-tuning.md)
+- [AWR history](oracle_awr_history.md)

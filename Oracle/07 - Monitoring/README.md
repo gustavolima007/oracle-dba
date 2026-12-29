@@ -1,7 +1,5 @@
-# 08 - Monitoramento
+# 07 - Monitoring
 
-Technical monitoring at database level.
-Sessions, waits, locks, tablespace usage, growth trends, and proactive alerts.
+Status: ⏳ em estudo. Ainda não fechei este módulo — o material aqui é rascunho e anotação de estudo, não referência pronta.
 
-## Scripts de Monitoramento
-- [check_storage.sql](../../scripts/monitoring/check_storage.sql): Script completo para análise de espaço (Total, Tablespace e Datafiles).
+Monitoramento e diagnósticos: sessões, waits, locks, uso de tablespace e alertas proativos.

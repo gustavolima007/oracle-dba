@@ -1,4 +1,7 @@
 # 05 - Data Modeling
 
-Logical and physical data modeling in Oracle.
-Table design, normalization, indexes, partitioning, LOBs, and storage strategy.
+Status: ✅ concluído.
+
+Modelagem lógica e física no Oracle: normalização, chaves, constraints, tipos de dados, índices e particionamento.
+
+- [Meu resumo de modelagem](estudo-modelagem.md)

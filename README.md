@@ -1,66 +1,57 @@
-# Oracle DBA Repository 🚀
+# Oracle DBA — meus estudos e scripts
 
-Este repositório é um guia completo e prático para Administradores de Banco de Dados Oracle (DBAs). Ele concentra conhecimentos que vão desde a instalação básica até performance tuning avançado e governança de dados.
+Sou o Gustavo Lima, dev e DBA Oracle no Oba Hortifruti. Trabalho com PL/SQL, tuning e performance no dia a dia, e este repositório é onde organizo o que estudo e os scripts que uso de verdade: instalação, administração, segurança, multitenant e, principalmente, tuning de SQL e de instância.
 
-## 📂 Estrutura do Repositório
+Não é um curso e não está completo. É meu caderno de trabalho aberto: o que já estudei está marcado como concluído, o que ainda não fechei está marcado como em estudo. Prefiro deixar isso honesto do que fingir que domino backup, alta disponibilidade e governança antes da hora.
 
-### 🏛️ Oracle/
-Contém a base teórica e prática organizada por jornada de conhecimento:
-- `01 - Oracle Linux`: Fundamentos de Oracle Linux para DBA.
-- `02 - Oracle Windows Server 2022`: Instalação e configuração no Windows Server 2022.
-- `03 - Administration`: Gerenciamento de instâncias, usuários e armazenamento.
-- `04 - PL-SQL`: PL/SQL na prática — procedures, functions, packages e tuning.
-- `05 - Data Modeling`: Modelagem de dados e design de esquemas.
-- `06 - Security`: Privilégios, roles e gestão de usuários.
-- `07 - Monitoring`: Monitoramento e diagnósticos.
-- `08 - Backup Recovery`: Backup e recuperação.
-- `09 - Performance Tuning`: Ajuste fino do banco de dados e instâncias.
-- `10 - SQL Tuning`: Otimização de queries SQL.
-- `11 - Multitenant`: CDB/PDB e administração multitenant.
-- `12 - High Availability`: Alta disponibilidade.
-- `13 - Governance Operations`: Governança e operações.
+## Meu nível hoje
 
-### 🎓 Curso Formação Oracle/
-Contém scripts em SQL e laboratórios práticos organizados conforme as aulas do curso.
-- Inclui temas como `Multitenant`, `Procedures`, `Triggers`, e laboratórios avançados de `Gerenciando TABLESPACES`.
+Base sólida nos fundamentos e em tuning: instalo e administro Oracle em Linux e Windows Server, gerencio usuários, roles, privilégios e tablespaces, escrevo PL/SQL (procedures, functions, packages, triggers), modelo esquemas e trabalho com CDB/PDB. Em performance, meu foco é diagnóstico antes de otimização: plano de execução com estatísticas reais, wait events, ASH/AWR e top SQL.
 
-### 🧪 Labs/
-Espaço para laboratórios práticos e simulações de cenários reais:
-- `kaggle-chaos/`: Onde a mágica acontece. Inserção de grandes volumes de dados (Kaggle) seguida de simulações de "caos" e destruição para treinar recuperação.
-- `docker-oracle/`: Agilidade extrema usando containers para subir ambientes de teste em segundos.
-- `grafana-monitoring/`: Implementação de dashboards profissionais com métricas de performance (estilo Senior).
-- `failures/`: Simulação de falhas críticas de hardware e software.
-- `recovery/`: Exercícios avançados de restauração e Point-in-Time Recovery.
+O que ainda estou construindo: monitoramento estruturado, backup e recovery com RMAN, alta disponibilidade (Data Guard/RAC) e governança de operações. Esses módulos estão na lista abaixo como em estudo.
 
-### 📊 Grafana/
-Integração de ferramentas modernas para visão em tempo real do banco:
-- **Grafana + Oracle Plugin**: Dashboards com Top SQL, Sessões Ativas e CPU.
-- **Async Collection**: Coleta de métricas via JOB para impacto zero na performance.
-- Scripts e queries documentados em Markdown.
+## Módulos
 
-## ⚡ Diagnóstico rápido (primeiros 5 minutos de um incidente)
+| # | Módulo | Status |
+|---|--------|--------|
+| 01 | [Oracle Linux](Oracle/01%20-%20Oracle%20Linux/) — fundamentos de Oracle Linux para DBA | ✅ Concluído |
+| 02 | [Oracle Windows Server 2022](Oracle/02%20-%20Oracle%20Windows%20Server%202022/) — instalação e configuração | ✅ Concluído |
+| 03 | [Administration](Oracle/03%20-%20Administration/) — instâncias, usuários e armazenamento | ✅ Concluído |
+| 04 | [PL-SQL](Oracle/04%20-%20PL-SQL/) — procedures, functions, packages e tuning | ✅ Concluído |
+| 05 | [Data Modeling](Oracle/05%20-%20Data%20Modeling/) — modelagem de dados e design de esquemas | ✅ Concluído |
+| 06 | [Security](Oracle/06%20-%20Security/) — privilégios, roles e gestão de usuários | ✅ Concluído |
+| 07 | [Monitoring](Oracle/07%20-%20Monitoring/) — monitoramento e diagnósticos | ⏳ Em estudo |
+| 08 | [Backup Recovery](Oracle/08%20-%20Backup%20Recovery/) — backup e recuperação | ⏳ Em estudo |
+| 09 | [Performance Tuning](Oracle/09%20-%20Performance%20Tuning/) — ajuste fino do banco e da instância | ✅ Concluído |
+| 10 | [SQL Tuning](Oracle/10%20-%20SQL%20Tuning/) — otimização de queries SQL | ✅ Concluído |
+| 11 | [Multitenant](Oracle/11%20-%20Multitenant/) — CDB/PDB e administração multitenant | ✅ Concluído |
+| 12 | [High Availability](Oracle/12%20-%20High%20Availability/) — alta disponibilidade | ⏳ Em estudo |
+| 13 | [Governance Operations](Oracle/13%20-%20Governance%20Operations/) — governança e operações | ⏳ Em estudo |
 
-Ordem que uso antes de qualquer tuning — primeiro descobrir **onde o tempo está indo**, depois otimizar:
+## O que mais tem aqui
+
+- **`Curso Formação Oracle/`** — scripts e laboratórios do curso de formação: multitenant, procedures, triggers, tablespaces, redo logs, flashback.
+- **`labs/`** — laboratórios práticos: procedures, Docker com Oracle, Grafana, simulações de falha e recovery.
+- **`scripts/diagnostico/`** — scripts que uso nos primeiros minutos de um incidente: sessões em espera, locks, top SQL e tablespaces.
+- **[STATUS_DBA.md](STATUS_DBA.md)** — meu progresso detalhado por competência.
+
+## Diagnóstico rápido (primeiros 5 minutos de um incidente)
+
+Ordem que uso antes de qualquer tuning — primeiro descobrir onde o tempo está indo, depois otimizar:
 
 1. **Sessões ativas e espera atual** — quem está rodando e em que evento está esperando (`V$SESSION`, `WAIT_CLASS`, `SECONDS_IN_WAIT`).
-2. **Top SQL por tempo decorrido** — `V$SQL` ordenado por `ELAPSED_TIME / EXECUTIONS`, não só por total: SQL lento uma vez é diferente de SQL mediano um milhão de vezes.
-3. **ASH recente** — `V$ACTIVE_SESSION_HISTORY` dos últimos 15 min mostra se o gargalo é CPU, I/O ou lock, sem precisar de licença de AWR.
+2. **Top SQL por tempo decorrido** — `V$SQL` ordenado por `ELAPSED_TIME / EXECUTIONS`, não só pelo total: SQL lento uma vez é diferente de SQL mediano um milhão de vezes.
+3. **ASH recente** — `V$ACTIVE_SESSION_HISTORY` dos últimos 15 minutos mostra se o gargalo é CPU, I/O ou lock.
 4. **Locks bloqueando** — `V$LOCK` + `V$SESSION.BLOCKING_SESSION`: um blocker antigo derruba a aplicação inteira parecendo "banco lento".
 5. **Tablespaces e espaço** — `DBA_TABLESPACE_USAGE_METRICS` antes que o erro seja `ORA-01653` em produção.
 
-Regra de bolso: **não otimize query sem plano de execução** (`DBMS_XPLAN.DISPLAY_CURSOR` com estatísticas reais) e não crie índice sem medir o custo de escrita que ele adiciona.
+Regra de bolso: não otimize query sem plano de execução (`DBMS_XPLAN.DISPLAY_CURSOR` com estatísticas reais) e não crie índice sem medir o custo de escrita que ele adiciona. E escrita sem `WHERE` não roda: conto as linhas com o mesmo predicado antes, olho uma amostra e declaro quantas linhas espero afetar.
 
-## 🗺️ Roadmap de Evolução
+## Roadmap
 
-- [ ] Implementar scripts avançados de monitoramento de armazenamento.
-- [ ] Criar estrutura de monitoramento com Grafana.
-- [ ] Implementar lab de Docker para agilidade em testes.
-- [ ] Expandir o `kaggle-chaos` com novas simulações de destruição.
-- [ ] Criar lab de simulação de perda de `system.dbf`.
-- [ ] Documentar arquitetura PDB/CDB detalhadamente.
+- [ ] Fechar o módulo de monitoramento com dashboards e alertas
+- [ ] Estratégia de backup RMAN testada de ponta a ponta (backup que nunca restaurou não é backup)
+- [ ] Lab de Data Guard com switchover
+- [ ] Governança: padrões de mudança, incidente e operação
 
-
-
----
-**Status de Progresso:** Veja o arquivo [STATUS_DBA.md](STATUS_DBA.md) para acompanhar a evolução das habilidades.
-
+Se algum script aqui te ajudar, deixa uma estrela. Se encontrar erro, abre uma issue — DBA aprende apanhando de plano de execução e de revisão dos outros.
